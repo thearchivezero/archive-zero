@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;700;900&family=IM+Fell+English:ital@0;1&display=swap');
+
+/* ── RESET & BASE ──────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{scroll-behavior:smooth;width:100%;overflow-x:hidden;background:#080604;}
+body{background:#080604;color:#e8dfc8;font-family:'IM Fell English',Georgia,serif;-webkit-font-smoothing:antialiased;}
+#root{width:100%;min-height:100vh;background:#080604;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#030201;}
+::-webkit-scrollbar-thumb{background:#2a1e0a;}
+::-webkit-scrollbar-thumb:hover{background:#3a2a0e;}
+
+button,input,textarea,select{font-family:inherit;}
+a{color:inherit;text-decoration:none;}
+
+/* ── LIGHT MODE ────────────────────────────────────────────────────────────── */
+body.light{background:#f4efe0;color:#1a1205;}
+body.light ::-webkit-scrollbar-track{background:#e0d8c0;}
+body.light ::-webkit-scrollbar-thumb{background:#c8b890;}
+
+/* ── READING PROGRESS ──────────────────────────────────────────────────────── */
+#read-progress{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,#aa1122,#d4930a,#ffd700);
+  z-index:9999;transition:width .08s linear;pointer-events:none;
+  box-shadow:0 0 8px rgba(212,147,10,.4);
+}
+
+/* ── ANIMATIONS ────────────────────────────────────────────────────────────── */
+@keyframes ticker        {0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes fadeUp        {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn        {from{opacity:0}to{opacity:1}}
+@keyframes scan          {0%{top:-4%}100%{top:104%}}
+@keyframes breathe       {0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes heroFloat     {0%,100%{transform:translateY(0) translateX(-50%)}50%{transform:translateY(-8px) translateX(-50%)}}
+@keyframes glitchA       {0%,100%{clip-path:polygon(0 0,100% 0,100% 28%,0 28%);transform:translate(-4px,0)skewX(-1deg)}50%{clip-path:polygon(0 15%,100% 15%,100% 54%,0 54%);transform:translate(4px,0)skewX(1deg)}}
+@keyframes glitchB       {0%,100%{clip-path:polygon(0 68%,100% 68%,100% 100%,0 100%);transform:translate(4px,0)}50%{clip-path:polygon(0 52%,100% 52%,100% 83%,0 83%);transform:translate(-4px,0)}}
+@keyframes particleDrift {0%{transform:translateY(0) translateX(0);opacity:0}8%{opacity:.9}88%{opacity:.35}100%{transform:translateY(-150px) translateX(var(--dx));opacity:0}}
+@keyframes shimmer       {0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes counterUp     {from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes stamp         {from{transform:scale(2.8) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+@keyframes bootLine      {from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes cursorBlink   {0%,100%{opacity:1}50%{opacity:0}}
+@keyframes revealFlash   {0%{background:rgba(170,17,34,.35)}100%{background:rgba(170,17,34,.06)}}
+@keyframes borderPulse   {0%,100%{box-shadow:0 0 0 0 rgba(212,147,10,0)}50%{box-shadow:0 0 0 5px rgba(212,147,10,.07)}}
+@keyframes rankGlow      {0%{transform:scale(1)}50%{transform:scale(1.25);text-shadow:0 0 20px currentColor}100%{transform:scale(1)}}
+@keyframes slideIn       {from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes notifOut      {from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(110%)}}
+@keyframes submitPulse   {0%,100%{box-shadow:0 0 0 0 rgba(212,147,10,0)}50%{box-shadow:0 0 0 6px rgba(212,147,10,.12)}}
+@keyframes statusBlink   {0%,100%{opacity:1}50%{opacity:.5}}
+
+/* ── GLITCH EFFECT ─────────────────────────────────────────────────────────── */
+.glitch{position:relative;display:inline-block;}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;}
+.glitch::before{color:#aa1122;opacity:0;}
+.glitch::after{color:#00e5ff;opacity:0;}
+.glitch:hover::before{opacity:.6;animation:glitchA .1s infinite;}
+.glitch:hover::after{opacity:.5;animation:glitchB .1s infinite;}
+
+/* ── REDACTED BLOCKS ───────────────────────────────────────────────────────── */
+.rx{background:#0a0705;border-bottom:1px dashed #1e1408;padding:2px 6px;cursor:pointer;display:inline-block;color:transparent;position:relative;user-select:none;transition:all .3s;min-height:1.4em;}
+.rx::before{content:"";position:absolute;inset:3px;background:repeating-linear-gradient(90deg,#1e1208 0,#1e1208 8px,#0f0b05 8px,#0f0b05 10px);}
+.rx::after{content:"▓ CLASSIFIED — CLICK TO REVEAL ▓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:7px;color:#3a2804;letter-spacing:2px;}
+.rx.open{background:rgba(170,17,34,.06);color:#aa1122;border-bottom:1px solid #5a0008;font-size:.91em;line-height:1.75;animation:revealFlash .6s ease;}
+.rx.open::before,.rx.open::after{display:none;}
+body.light .rx{background:#d0c8a8;border-bottom:1px dashed #a09060;}
+body.light .rx::before{background:repeating-linear-gradient(90deg,#a09060 0,#a09060 8px,#c8c0a0 8px,#c8c0a0 10px);}
+body.light .rx.open{background:rgba(170,17,34,.08);color:#7a0010;}
+
+/* ── FILE CARD ─────────────────────────────────────────────────────────────── */
+.fcard{transition:transform .3s cubic-bezier(.15,.8,.2,1),box-shadow .3s,border-color .2s,background .2s;}
+.fcard:hover{transform:translateY(-7px);box-shadow:0 28px 70px rgba(0,0,0,.9),0 0 0 1px rgba(212,147,10,.1);}
+body.light .fcard:hover{box-shadow:0 20px 50px rgba(0,0,0,.15),0 0 0 1px rgba(138,90,0,.2);}
+
+/* ── FORM INPUTS (global) ──────────────────────────────────────────────────── */
+.az-input{background:rgba(8,6,4,.95)!important;border:1px solid #2a1e0a!important;color:#e8dfc8!important;font-family:'Space Mono',monospace!important;font-size:12px!important;letter-spacing:.5px!important;padding:10px 14px!important;width:100%!important;outline:none!important;transition:border-color .2s,box-shadow .2s!important;}
+.az-input:focus{border-color:#7a5206!important;box-shadow:0 0 0 2px rgba(212,147,10,.07)!important;}
+.az-input::placeholder{color:#3a2804!important;}
+body.light .az-input{background:#ede8d5!important;border:1px solid #c8b890!important;color:#1a1205!important;}
+body.light .az-input::placeholder{color:#a09070!important;}
+body.light .az-input:focus{border-color:#8a5a00!important;}
+
+/* Inline inputs (SubmitPage uses inline styles backed by these) */
+input:not([type=checkbox]):not([type=radio]),textarea,select{appearance:none;-webkit-appearance:none;background:#0c0805;border:1px solid #2a1e0a;color:#e8dfc8;outline:none;transition:border-color .2s,box-shadow .2s;}
+input:not([type=checkbox]):not([type=radio]):focus,textarea:focus,select:focus{border-color:#7a5206;box-shadow:0 0 0 2px rgba(212,147,10,.07);}
+input::placeholder,textarea::placeholder{color:#3a2804;}
+select option{background:#0c0805;color:#e8dfc8;}
+body.light input:not([type=checkbox]):not([type=radio]),body.light textarea,body.light select{background:#ede8d5;border-color:#c8b890;color:#1a1205;}
+body.light input::placeholder,body.light textarea::placeholder{color:#a09070;}
+body.light select option{background:#f4efe0;color:#1a1205;}
+
+/* ── SECTION NAV ───────────────────────────────────────────────────────────── */
+.section-nav-item{display:block;padding:6px 10px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;color:#5a4820;border-left:2px solid transparent;cursor:pointer;transition:all .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.section-nav-item:hover{color:#d4930a;border-left-color:#3a2804;}
+.section-nav-item.active{color:#d4930a;border-left-color:#d4930a;background:rgba(212,147,10,.05);}
+
+/* ── UTILITY CLASSES ───────────────────────────────────────────────────────── */
+.mono    {font-family:'Space Mono',monospace;}
+.bebas   {font-family:'Bebas Neue',sans-serif;}
+.playfair{font-family:'Playfair Display',serif;}
+strong{color:#e8dfc8;font-weight:700;}
+body.light strong{color:#1a1205;}
+.fade-up{animation:fadeUp .35s ease both;}
+.fade-in{animation:fadeIn .3s ease both;}
+.submit-btn-active{animation:submitPulse 2s ease infinite;}
+.breaking-blink{animation:statusBlink 1.2s ease infinite;}
+
+/* ── TOAST ─────────────────────────────────────────────────────────────────── */
+.toast    {position:fixed;bottom:24px;right:24px;z-index:99998;animation:slideIn .3s ease;}
+.toast.out{animation:notifOut .3s ease forwards;}
+
+/* ── AUDIO PLAYER ──────────────────────────────────────────────────────────── */
+.az-audio{width:100%;height:40px;filter:invert(1) sepia(1) saturate(2) hue-rotate(340deg);opacity:.7;}
+.az-audio:hover{opacity:1;}
+
+/* ── SEARCH HIGHLIGHT ──────────────────────────────────────────────────────── */
+.search-highlight{background:rgba(212,147,10,.25);color:#d4930a;}
+
+/* ── PRINT (clearance cert screenshot) ────────────────────────────────────── */
+@media print{.no-print{display:none!important;}.cert-container{box-shadow:none!important;}}
+
+/* ── RESPONSIVE ────────────────────────────────────────────────────────────── */
+@media(max-width:900px){
+  #fp-sidebar{display:none!important;}
+}
+@media(max-width:768px){
+  .hide-mobile{display:none!important;}
+  .stack-mobile{flex-direction:column!important;}
+  .submit-grid{grid-template-columns:1fr!important;}
+}
